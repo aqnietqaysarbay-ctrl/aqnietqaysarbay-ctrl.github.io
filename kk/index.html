@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ақниет Қайсарбай — Full-stack әзірлеуші (TypeScript, Node.js, PostgreSQL)</title>
+  <meta name="description" content="Тараздағы full-stack әзірлеуші. TypeScript пен PostgreSQL-да REST API және оларға сұраныс жіберетін фронтенд жасаймын. Жұмыс іздеймін, 2027 жылдың қаңтарынан бастай аламын.">
+  <meta name="theme-color" content="#0B0B0B">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ақниет Қайсарбай — Full-stack әзірлеуші">
+  <meta property="og:description" content="TypeScript · Node.js · PostgreSQL. TaskBoard, Sushi Art, BookVerse, Shoplet. Жұмыс іздеймін, 2027 жылдың қаңтарынан бастай аламын.">
+  <meta property="og:image" content="https://aqnietqaysarbay-ctrl.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="preload" href="/assets/fonts/dusty-grunge.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/bestie-seventy.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Unbounded:wght@600;700&family=Caveat:wght@700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Unbounded:wght@600;700&family=Caveat:wght@700&display=swap"></noscript>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="chromeG" x1="0" y1="0" x2="0.35" y2="1">
+        <stop offset="0" stop-color="#ffffff"/><stop offset=".34" stop-color="#d7dbe0"/><stop offset=".48" stop-color="#5d636c"/>
+        <stop offset=".54" stop-color="#f3f5f7"/><stop offset=".78" stop-color="#9aa1aa"/><stop offset="1" stop-color="#ffffff"/>
+      </linearGradient>
+      <symbol id="spark-red" viewBox="0 0 100 100"><path d="M50 0C53 36 64 47 100 50C64 53 53 64 50 100C47 64 36 53 0 50C36 47 47 36 50 0Z" fill="currentColor"/></symbol>
+      <symbol id="compass" viewBox="0 0 200 200" overflow="visible">
+        <circle cx="100" cy="100" r="62" fill="none" stroke="url(#chromeG)" stroke-width="5"/>
+        <circle cx="100" cy="100" r="74" fill="none" stroke="url(#chromeG)" stroke-width="1.5"/>
+        <use href="#spark-red" x="55" y="55" width="90" height="90" transform="rotate(45 100 100)" style="color:#F02E22"/><image href="/assets/star-chrome.webp" x="0" y="0" width="200" height="200"/></symbol>
+    </defs>
+  </svg>
+  <a class="skip" href="#work">Жобаларға өту</a>
+
+  <header class="nav">
+    <a class="nav__brand" href="#top">Nº 03 <span>· Ақниет Қайсарбай</span></a>
+    <nav class="nav__links" aria-label="Басты мәзір">
+      <a href="#work">Жұмыстар</a>
+      <a href="#about">Мен туралы</a>
+      <a href="#index">Мазмұны</a>
+      <a href="#contact">Байланыс</a>
+    </nav>
+    <!--lang--><div class="lang" aria-label="Тіл"><a href="/" hreflang="en" lang="en">EN</a><a href="/ru/" hreflang="ru" lang="ru">RU</a><a href="/kk/" hreflang="kk" lang="kk" aria-current="page">KZ</a></div><!--/lang-->
+    <a class="nav__cv" href="/assets/akniyet-kaisarbay-cv-kk.pdf" download>Түйіндеме ↓</a>
+  </header>
+
+  <main id="top">
+    <!-- ============ COVER ============ -->
+    <section class="cover" aria-labelledby="cover-title">
+      <div class="cover__bg" aria-hidden="true">
+        <picture><source media="(max-width: 760px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img class="cover__photo" src="/assets/photo-cover.webp" alt="" width="1000" height="875" decoding="async"></picture>
+        <span class="blob blob--a"></span>
+        <span class="blob blob--b"></span>
+        <span class="cover__ghost">AK</span>
+        <span class="cover__glass"></span>
+        <img class="spark spark--c1" data-drift="-.25" data-spin="1" src="/assets/star-chrome.webp" alt="" width="320" height="320" decoding="async">
+        <svg class="spark spark--c2"><use href="#spark-red"/></svg>
+        <img class="spark spark--c3" data-drift=".2" data-spin="-1" src="/assets/star-chrome.webp" alt="" width="320" height="320" decoding="async">
+      </div>
+
+      <div class="cover__in">
+        <p class="cover__meta"><span>Full-stack әзірлеуші</span><span>Тараз · Қазақстан</span><span>Жел — 2026</span></p>
+        <h1 id="cover-title" class="cover__title">
+          <span class="cover__name">Akniyet</span>
+          <span class="script cover__script">Kaisarbay</span>
+        </h1>
+        <p class="morphline"><span class="morph" id="morph"><span class="morph__word">бэкенд</span></span> жасайды</p>
+        <p class="kin">Jambyl Innovation High College-те IT мамандығы бойынша 3-курста оқимын. Junior full-stack немесе бэкенд-әзірлеуші ретінде жұмыс іздеймін, 2027 жылдың қаңтарынан бастай аламын.</p>
+        <div class="cover__cta">
+          <a class="btn btn--red" href="#work">Жұмыстарды көру</a>
+          <a class="btn btn--line" href="https://t.me/tibesoon" rel="noopener" target="_blank">Telegram ↗</a>
+        </div>
+        <ul class="coverlines">
+          <li><a href="#p1"><b>04</b> TaskBoard API <i>JWT, bcrypt, 4 кесте</i></a></li>
+          <li><a href="#p2"><b>06</b> Sushi Art <i>онлайн, өз тапсырыс API-і бар</i></a></li>
+          <li><a href="#p4"><b>08</b> BookVerse <i>5 кесте, тараулап оқу</i></a></li>
+          <li><a href="#p3"><b>10</b> Shoplet <i>онлайн дүкен, өз API-і бар</i></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ VELOCITY ============ -->
+    <section class="vel" aria-label="Стек">
+      <p class="sr">Стек: TypeScript, Node.js, PostgreSQL, Express, JWT, Prisma.</p>
+      <div class="vel__row vel__row--a" data-vel="-1" aria-hidden="true"><div class="vel__track">
+        <span>TypeScript</span><b>✶</b><span>Node.js</span><b>✶</b><span>PostgreSQL</span><b>✶</b><span>Express</span><b>✶</b><span>JWT</span><b>✶</b><span>Prisma</span><b>✶</b>
+        <span>TypeScript</span><b>✶</b><span>Node.js</span><b>✶</b><span>PostgreSQL</span><b>✶</b><span>Express</span><b>✶</b><span>JWT</span><b>✶</b><span>Prisma</span><b>✶</b>
+      </div></div>
+      <div class="vel__row vel__row--b" data-vel="1" aria-hidden="true"><div class="vel__track">
+        <span>Жұмыс іздеймін</span><em class="script">2027 қаңтардан</em><span>Тараз</span><em class="script">Қазақстан</em>
+        <span>Жұмыс іздеймін</span><em class="script">2027 қаңтардан</em><span>Тараз</span><em class="script">Қазақстан</em>
+      </div></div>
+    </section>
+
+
+    <!-- ============ SHOWROOM: GLASS-LENS CAROUSEL ============ -->
+    <div class="lgw" data-lgw>
+      <section class="lgc" id="showroom" aria-labelledby="lgc-title">
+        <svg class="rs rs--sm" style="--x:6%;--y:12%;--r:0deg" aria-hidden="true"><use href="#spark-red"/></svg><svg class="rs rs--lg" style="--x:94%;--y:86%;--r:0deg" aria-hidden="true"><use href="#spark-red"/></svg><svg class="rs rs--ink" style="--x:3%;--y:80%;--r:0deg" aria-hidden="true"><use href="#spark-red"/></svg>
+        <h2 id="lgc-title" class="sr">Жобалар витринасы</h2>
+        <p class="lgc__label label">02 — Витрина <span>· айналдырыңыз, сүйреңіз немесе көрсеткіні басыңыз</span></p>
+        <p class="lgc__title" data-lgc-title>TaskBoard API</p>
+        <div class="lgc__stage" data-lgc-stage aria-hidden="true"></div>
+        <ul class="lgc__list" data-lgc-list>
+          <li><a class="lgcard lgcard--1" href="#p1"><b>01</b><span>TaskBoard API</span></a></li>
+          <li><a class="lgcard lgcard--2" href="#p2"><b>02</b><span>Sushi Art</span></a></li>
+          <li><a class="lgcard lgcard--2" href="#p4"><b>03</b><span>BookVerse</span></a></li>
+          <li><a class="lgcard lgcard--3" href="#p3"><b>04</b><span>Shoplet</span></a></li>
+          <li><a class="lgcard lgcard--4" href="https://github.com/aqnietqaysarbay-ctrl" rel="noopener" target="_blank"><b>05</b><span>GitHub-та тағы ↗</span></a></li>
+        </ul>
+        <div class="lgc__ctrl" data-lgc-ctrl hidden>
+          <button type="button" class="lgc__btn" data-lgc-prev aria-label="Алдыңғы жоба">←</button>
+          <span class="lgc__count" data-lgc-count aria-live="polite">01/05</span>
+          <a class="lgc__view" data-lgc-view href="#p1">Жобаны ашу</a>
+          <button type="button" class="lgc__btn" data-lgc-next aria-label="Келесі жоба">→</button>
+        </div>
+        <span class="lgc__cursor" data-lgc-cursor aria-hidden="true">Көру</span>
+        <svg class="spark spark--lgc" aria-hidden="true"><use href="#spark-red"/></svg>
+      </section>
+    </div>
+
+    <!-- ============ EXPANDING SPREAD ============ -->
+    <section class="exp" data-exp aria-labelledby="exp-title">
+      <img class="spark ms" style="--x:6%;--y:18%;--w:90px" data-drift="-0.35" data-spin="1" src="/assets/star-chrome.webp" alt="" width="320" height="320" decoding="async" loading="lazy"><img class="spark ms" style="--x:92%;--y:72%;--w:56px" data-drift="0.25" data-spin="-1" src="/assets/star-chrome.webp" alt="" width="320" height="320" decoding="async" loading="lazy">
+      <div class="exp__stage">
+        <div class="exp__frame">
+          <img class="exp__img" src="/assets/sushi-live.jpg" alt="" width="1200" height="771" loading="lazy" decoding="async">
+          <div class="exp__tint" aria-hidden="true"></div>
+          <div class="exp__ov">
+            <p class="label">Редакция · 02-бет</p>
+            <h2 id="exp-title" class="exp__h">Кестеден <span class="script">батырмаға дейін.</span></h2>
+            <p>Алдымен деректер моделі мен REST API-ді жобалаймын, содан кейін оған сұраныс жіберетін фронтендті жасаймын. Осы нөмірдегі төрт жобаның әрқайсысының өз бэкенді бар.</p>
+          </div>
+        </div>
+        <img class="bigstar" src="/assets/star-chrome-lg.webp" alt="" width="720" height="720" loading="lazy" decoding="async">
+        <p class="exp__ttl" aria-hidden="true">Сәлем, мен <span class="script">Ақниет</span></p>
+      </div>
+    </section>
+
+    <!-- ============ WORK: STACKED SPREADS ============ -->
+    <section class="work" id="work" aria-labelledby="work-title">
+      <svg class="rs rs--lg" style="--x:88%;--y:4%;--r:0deg" aria-hidden="true"><use href="#spark-red"/></svg><svg class="rs rs--sm" style="--x:80%;--y:14%;--r:0deg" aria-hidden="true"><use href="#spark-red"/></svg><svg class="rs rs--sm rs--ink" style="--x:4%;--y:2%;--r:0deg" aria-hidden="true"><use href="#spark-red"/></svg><img class="spark ms" style="--x:93%;--y:2%;--w:70px" data-drift="-0.3" data-spin="1" src="/assets/star-chrome.webp" alt="" width="320" height="320" decoding="async" loading="lazy">
+      <div class="sechead">
+        <p class="label">01 — Таңдаулы жұмыстар</p>
+        <h2 id="work-title" class="sechead__h">Төрт жоба, <span class="script">бәрінде бэкенд бар.</span></h2>
+      </div>
+
+      <!-- TaskBoard -->
+      <article class="spread spread--1" data-spread>
+        <div class="page page--chrome">
+          <p class="run"><span>04</span></p>
+          <img class="spark spark--pg" data-drift=".15" data-spin="1" src="/assets/star-chrome.webp" alt="" width="320" height="320" decoding="async" loading="lazy">
+          <h3 id="p1" class="ptitle">Task<span class="script">Board</span></h3>
+          <div class="term" aria-hidden="true">
+            <p class="term__top"><i></i><i></i><i></i> taskboard-api — routes</p>
+            <ol>
+              <li><b>POST</b> /auth/register <em>bcrypt, 10 раунд</em></li>
+              <li><b>POST</b> /auth/login <em>JWT, 1 күн</em></li>
+              <li><b>POST</b> /boards <em>auth</em></li>
+              <li><b>GET</b> /boards <em>auth</em></li>
+              <li><b>GET</b> /boards/:id <em>auth</em></li>
+              <li><b>POST</b> /boards/:id/members <em>auth</em></li>
+              <li><b>POST</b> /boards/:id/tasks <em>auth</em></li>
+            </ol>
+          </div>
+        </div>
+        <div class="page page--black">
+          <p class="run"><span>05</span></p>
+          <p class="label">Басты жоба · REST API</p>
+          <p class="body drop">Шағын командаларға арналған ортақ тапсырмалар тақтасы. Тіркелесіз, тақта жасайсыз, адамдарды email арқылы шақырасыз, мәртебесі мен орындаушысы бар тапсырмалар қосасыз. 7 эндпоинттың 5-еуі JWT тексерісімен қорғалған, құпиясөздер bcrypt арқылы хэштеледі, ал әр SQL сұранысы параметрленген.</p>
+          <ul class="tags"><li>TypeScript</li><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>JWT</li></ul>
+          <div class="links">
+            <a class="btn btn--red" href="/kk/taskboard.html">Толық талдауды оқу</a>
+            <a class="btn btn--line" href="https://github.com/aqnietqaysarbay-ctrl/taskboard-api" rel="noopener" target="_blank">Код ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Sushi Art -->
+      <article class="spread spread--2" data-spread>
+        <div class="page page--black page--photo">
+          <p class="run"><span>06</span></p>
+          <figure class="photo">
+            <img src="/assets/sushi-live.jpg" alt="Sushi Art басты беті: үлкен қызыл 寿司 тақырыбы және суши суреттерінің бағаны." width="1200" height="771" loading="lazy" decoding="async">
+            <figcaption>Sushi Art, GitHub Pages-те. Мәзір, себет, тапсырыс беру, аккаунттар және ас үй панелі.</figcaption>
+          </figure>
+        </div>
+        <div class="page page--chrome">
+          <p class="run"><span>07</span></p>
+          <h3 id="p2" class="ptitle">Sushi<span class="script">Art</span></h3>
+          <p class="body">Өз тапсырыс API-і бар мейрамхана сайты. Сервер әр тапсырысты Zod арқылы тексереді, бағаларды дерекқордан алады және бір транзакцияда тапсырысты сақтап, қойма қалдығын азайтады. Клиенттер тіркеліп (bcrypt + JWT), өз тапсырыстарын көре алады; ас үй панелінде тапсырыс мәртебесі өзгертіледі, ал әкімші рөлі әр сұраныста дерекқордан тексеріледі.</p>
+          <ul class="tags"><li>TypeScript</li><li>Express</li><li>Prisma</li><li>PostgreSQL</li><li>Zod</li><li>JWT</li></ul>
+          <div class="links">
+            <a class="btn" href="https://aqnietqaysarbay-ctrl.github.io/sushi-new/" rel="noopener" target="_blank">Сайтты ашу ↗</a>
+            <a class="btn btn--line-dark" href="https://github.com/aqnietqaysarbay-ctrl/sushi-new" rel="noopener" target="_blank">Код ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- BookVerse -->
+      <article class="spread spread--4" data-spread>
+        <div class="page page--paper">
+          <p class="run"><span>08</span></p>
+          <svg class="spark spark--pg4" aria-hidden="true"><use href="#spark-red"/></svg>
+          <h3 id="p4" class="ptitle">Book<span class="script">Verse</span></h3>
+          <p class="body drop drop--red">Шын мәнінде кітап оқуға болатын кітапхана. Кітаптарды іздеу және сүзу, таңдаулыларды сақтау, қоғамдық игіліктегі классиканы тарау бойынша оқу; оқу беті қай жерде тоқтағаныңызды есте сақтайды. Ішінде: 11 маршруты бар Express API, Prisma-дағы PostgreSQL-дың 5 байланысты кестесі, әр сұраныс денесін Zod арқылы тексеру және bcrypt + JWT аккаунттары.</p>
+          <ul class="tags"><li>TypeScript</li><li>Express</li><li>Prisma</li><li>PostgreSQL</li><li>Zod</li><li>JWT</li></ul>
+          <div class="links">
+            <a class="btn" href="https://aqnietqaysarbay-ctrl.github.io/BookVerse/" rel="noopener" target="_blank">Алдын ала көру ↗</a>
+            <a class="btn btn--line-dark" href="https://github.com/aqnietqaysarbay-ctrl/BookVerse" rel="noopener" target="_blank">Код ↗</a>
+          </div>
+        </div>
+        <div class="page page--black page--photo">
+          <p class="run"><span>09</span></p>
+          <figure class="photo">
+            <img src="/assets/bookverse-live.jpg" alt="BookVerse басты беті: Discover Your Next Favorite Book деген үлкен тақырып және кітап мұқабалары сөресі." width="1200" height="771" loading="lazy" decoding="async">
+            <figcaption>BookVerse-тің GitHub Pages-тегі алдын ала көрінісі. Аккаунттар мен оқу барысын сақтау үшін API іске қосылуы керек.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- Shoplet -->
+      <article class="spread spread--3" data-spread>
+        <div class="page page--paper">
+          <p class="run"><span>10</span></p>
+          <h3 id="p3" class="ptitle">Shop<span class="script">let</span></h3>
+          <p class="body drop drop--red">Онлайн жұмыс істейтін сайты және өз API-і бар интернет-дүкен. Тауар каталогы, себет, сатып алушы аккаунттары (bcrypt + JWT) және тапсырыс күйін өзгертетін әкімші беті. Сервер әр тапсырысты Zod-пен тексереді, бағаны дерекқордан алады, тапсырысты сақтап, қалдықты бір транзакцияда азайтады.</p>
+          <ul class="tags"><li>TypeScript</li><li>Express</li><li>Prisma</li><li>PostgreSQL</li><li>Zod</li><li>JWT</li></ul>
+          <div class="links">
+            <a class="btn" href="https://aqnietqaysarbay-ctrl.github.io/shopify/" rel="noopener" target="_blank">Сайтты ашу ↗</a>
+            <a class="btn" href="https://github.com/aqnietqaysarbay-ctrl/shopify" rel="noopener" target="_blank">Код ↗</a>
+          </div>
+        </div>
+        <div class="page page--black page--flow" aria-hidden="true">
+          <p class="run"><span>11</span></p>
+          <div class="flow">
+            <span class="script">каталог</span><span class="script">себет</span><span class="script">кіру</span><span class="script">тапсырыс</span>
+            <span class="script">каталог</span><span class="script">себет</span><span class="script">кіру</span><span class="script">тапсырыс</span>
+          </div>
+          <svg class="compass" aria-hidden="true"><use href="#compass"/></svg>
+          <p class="flow__box">4 байланысты кесте<br>баға мен қалдық<br>дерекқордан</p>
+        </div>
+      </article>
+
+      <p class="more">Vue және Flutter-дегі басқа тәжірибелер — <a href="https://github.com/aqnietqaysarbay-ctrl" rel="noopener" target="_blank">GitHub-та ↗</a></p>
+    </section>
+
+    <!-- ============ HOW I WORK: STRIPS ============ -->
+    <section class="sp" data-strips aria-labelledby="sp-title">
+      <svg class="rs" style="--x:92%;--y:6%;--r:15deg" aria-hidden="true"><use href="#spark-red"/></svg><svg class="rs rs--sm" style="--x:2%;--y:90%;--r:0deg" aria-hidden="true"><use href="#spark-red"/></svg>
+      <div class="sp__stage">
+        <p class="label sp__hd">03 — Қалай жұмыс істеймін</p>
+        <h2 id="sp-title" class="sr">Қалай жұмыс істеймін</h2>
+        <div class="strips">
+          <div class="strip strip--1"><div class="strip__fill"></div><div class="strip__tx">
+            <b>01</b><h3>Алдымен <span class="script">кестелер</span></h3>
+            <p>Деректерден және олардың байланысынан бастаймын: TaskBoard-та PostgreSQL-дың 4 кестесі, BookVerse-те 5 байланысты кесте.</p>
+          </div></div>
+          <div class="strip strip--2"><div class="strip__fill"></div><div class="strip__tx">
+            <b>02</b><h3>Маршруттар <span class="script">+ тексеріс</span></h3>
+            <p>Содан кейін REST маршруттары мен сервердегі тексерістер: қорғалған маршруттарда JWT, Sushi Art, BookVerse және Shoplet-те сұраныс денесін Zod арқылы тексеру.</p>
+          </div></div>
+          <div class="strip strip--3"><div class="strip__fill"></div><div class="strip__tx">
+            <b>03</b><h3>Соңында <span class="script">экран</span></h3>
+            <p>Соңында API-ге сұраныс жіберетін фронтенд, ол да сервер сияқты TypeScript-те жазылған.</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT: CONTENTS PAGE ============ -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <svg class="rs rs--sm" style="--x:46%;--y:4%;--r:0deg" aria-hidden="true"><use href="#spark-red"/></svg><svg class="rs rs--lg rs--ink" style="--x:92%;--y:88%;--r:0deg" aria-hidden="true"><use href="#spark-red"/></svg><svg class="rs rs--sm" style="--x:3%;--y:97%;--r:0deg" aria-hidden="true"><use href="#spark-red"/></svg><img class="spark ms" style="--x:50%;--y:95%;--w:56px" data-drift="0.12" data-spin="-1" src="/assets/star-chrome.webp" alt="" width="320" height="320" decoding="async" loading="lazy">
+      <h2 id="about-title" class="about__vert">Мен туралы</h2>
+      <div class="about__main">
+        <p class="label label--ink">04 — Мен туралы · 12-бет</p>
+        <p class="about__lead">Тараздағы IT мамандығының 3-курс студентімін, <em>алдымен бэкендті құрамын.</em> REST API, аутентификация мен дерекқорларды және оларды пайдалы ететін фронтендті ұнатамын.</p>
+        <dl class="contents">
+          <div><dt>Оқу</dt><dd>Ақпараттық технологиялар, Jambyl Innovation High College (JIHC)</dd></div>
+          <div><dt>2025–2026</dt><dd>Колледждің веб-әзірлеу клубының жетекшісі</dd></div>
+          <div><dt>Decentrathon 6.0</dt><dd>MindX командасының Sverka AI жобасы: PDF және DOCX файлдарын ЖИ арқылы тексеру, жауаптар дереккөзге сілтемемен</dd></div>
+          <div><dt>Тілдер</dt><dd>қазақ тілі (ана тілі) · ағылшын тілі (IELTS 7.0, C1) · орыс тілі (B2)</dd></div>
+          <div><dt>Жұмыс іздеймін</dt><dd>junior full-stack немесе бэкенд, 2027 жылдың қаңтарынан</dd></div>
+        </dl>
+        <h3 class="about__sub">Мұның бәрін <span class="script">қайда қолдандым</span></h3>
+        <ul class="used">
+          <li><b>TypeScript</b> Жоғарыдағы барлық жобада, серверде де, браузерде де.</li>
+          <li><b>Node.js + Express</b> TaskBoard, Sushi Art, BookVerse және Shoplet-тағы REST API.</li>
+          <li><b>PostgreSQL</b> TaskBoard-та pg арқылы таза SQL, Sushi Art, BookVerse және Shoplet-те Prisma ORM.</li>
+          <li><b>JWT + bcrypt</b> Кіру, хэштелген құпиясөздер және қорғалған маршруттар.</li>
+          <li><b>Zod</b> Sushi Art, BookVerse және Shoplet-те сұраныс денесін серверде тексеру.</li>
+        </ul>
+        <ul class="facts"><li><strong>4</strong><span>өз бэкенді бар жоба</span></li><li><strong>3</strong><span>сайт онлайн жұмыс істеп тұр</span></li><li><strong>3</strong><span>тіл: KZ · EN · RU</span></li></ul>
+      </div>
+    </section>
+
+    <!-- ============ INDEX ============ -->
+    <section class="idx" id="index" aria-labelledby="idx-title">
+      <svg class="rs" style="--x:90%;--y:6%;--r:0deg" aria-hidden="true"><use href="#spark-red"/></svg><svg class="rs rs--sm" style="--x:84%;--y:16%;--r:0deg" aria-hidden="true"><use href="#spark-red"/></svg><svg class="rs rs--sm" style="--x:3%;--y:92%;--r:0deg" aria-hidden="true"><use href="#spark-red"/></svg><img class="spark ms" style="--x:92%;--y:70%;--w:80px" data-drift="0.3" data-spin="1" src="/assets/star-chrome.webp" alt="" width="320" height="320" decoding="async" loading="lazy">
+      <div class="sechead sechead--row">
+        <p class="label">05 — Мазмұны</p>
+        <h2 id="idx-title" class="sr">Барлық жобалар</h2>
+      </div>
+      <ul class="fm">
+        <li class="fi"><a href="https://github.com/aqnietqaysarbay-ctrl/taskboard-api" rel="noopener" target="_blank"><span class="fi__n">04</span><span class="fi__t">TaskBoard API</span><span class="fi__k">REST · JWT · PostgreSQL ↗</span></a>
+          <div class="mq" aria-hidden="true"><div class="mq__t"><span>TaskBoard <em class="script">API</em></span><span>TaskBoard <em class="script">API</em></span><span>TaskBoard <em class="script">API</em></span><span>TaskBoard <em class="script">API</em></span></div></div></li>
+        <li class="fi"><a href="https://aqnietqaysarbay-ctrl.github.io/sushi-new/" rel="noopener" target="_blank"><span class="fi__n">06</span><span class="fi__t">Sushi Art</span><span class="fi__k">Сайт · тапсырыс API ↗</span></a>
+          <div class="mq" aria-hidden="true"><div class="mq__t"><span>Sushi <em class="script">Art</em></span><span>Sushi <em class="script">Art</em></span><span>Sushi <em class="script">Art</em></span><span>Sushi <em class="script">Art</em></span></div></div></li>
+        <li class="fi"><a href="https://aqnietqaysarbay-ctrl.github.io/BookVerse/" rel="noopener" target="_blank"><span class="fi__n">08</span><span class="fi__t">BookVerse</span><span class="fi__k">Кітапхана · оқу · 5 кесте ↗</span></a>
+          <div class="mq" aria-hidden="true"><div class="mq__t"><span>Book<em class="script">Verse</em></span><span>Book<em class="script">Verse</em></span><span>Book<em class="script">Verse</em></span><span>Book<em class="script">Verse</em></span></div></div></li>
+        <li class="fi"><a href="https://aqnietqaysarbay-ctrl.github.io/shopify/" rel="noopener" target="_blank"><span class="fi__n">10</span><span class="fi__t">Shoplet</span><span class="fi__k">Онлайн дүкен · API · әкімші ↗</span></a>
+          <div class="mq" aria-hidden="true"><div class="mq__t"><span>Shop<em class="script">let</em></span><span>Shop<em class="script">let</em></span><span>Shop<em class="script">let</em></span><span>Shop<em class="script">let</em></span></div></div></li>
+        <li class="fi"><a href="https://github.com/aqnietqaysarbay-ctrl" rel="noopener" target="_blank"><span class="fi__n">++</span><span class="fi__t">Қалғанының бәрі</span><span class="fi__k">Vue · Flutter · GitHub ↗</span></a>
+          <div class="mq" aria-hidden="true"><div class="mq__t"><span>Тағы <em class="script">GitHub</em></span><span>Тағы <em class="script">GitHub</em></span><span>Тағы <em class="script">GitHub</em></span><span>Тағы <em class="script">GitHub</em></span></div></div></li>
+      </ul>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <svg class="rs rs--sm" style="--x:18%;--y:70%;--r:0deg" aria-hidden="true"><use href="#spark-red"/></svg><svg class="rs rs--sm rs--ink" style="--x:78%;--y:16%;--r:0deg" aria-hidden="true"><use href="#spark-red"/></svg><svg class="rs rs--lg" style="--x:88%;--y:74%;--r:0deg" aria-hidden="true"><use href="#spark-red"/></svg>
+      <img class="spark spark--k1" src="/assets/star-chrome.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
+      <svg class="spark spark--k2" aria-hidden="true"><use href="#spark-red"/></svg>
+      <img class="spark spark--k3" data-drift=".25" data-spin="-1" src="/assets/star-chrome.webp" alt="" width="320" height="320" decoding="async" loading="lazy">
+      <p class="run run--contact"><span>14</span></p>
+      <p class="label label--ink">06 — Хабарласыңыз</p>
+      <h2 id="contact-title" class="contact__h">Жасауға тұрарлық <span class="script">идеяңыз бар ма?</span></h2>
+      <a class="contact__mail" href="mailto:timillly144@gmail.com">timillly144@gmail.com</a>
+      <div class="contact__links">
+        <a class="btn" href="https://t.me/tibesoon" rel="noopener" target="_blank">Telegram ↗</a>
+        <a class="btn btn--line-dark" href="https://github.com/aqnietqaysarbay-ctrl" rel="noopener" target="_blank">GitHub ↗</a>
+        <a class="btn btn--line-dark" href="/assets/akniyet-kaisarbay-cv-kk.pdf" download>Түйіндеме (PDF) ↓</a>
+      </div>
+      <p class="contact__hint">Email немесе Telegram — қайсысы ыңғайлы болса. Тараз қаласындамын.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 Akniyet Kaisarbay</span>
+    <a href="#top">Мұқабаға оралу ↑</a>
+  </footer>
+
+  <script src="/main.js" defer></script>
+  <script src="/showroom.js" defer></script>
+</body>
+</html>

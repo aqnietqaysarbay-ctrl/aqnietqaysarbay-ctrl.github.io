@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Разбор TaskBoard — Акниет Кайсарбай</title>
+  <meta name="description" content="Как устроен TaskBoard: API на TypeScript, Express и PostgreSQL с JWT-аутентификацией, общими досками, участниками и задачами.">
+  <meta name="theme-color" content="#0B0B0B">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="TaskBoard — разбор проекта, Акниет Кайсарбай">
+  <meta property="og:description" content="7 REST-эндпоинтов, 4 таблицы, JWT. TypeScript, Express, PostgreSQL.">
+  <meta property="og:image" content="https://aqnietqaysarbay-ctrl.github.io/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="preload" href="/assets/fonts/gondens-demo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Unbounded:wght@600;700&family=Caveat:wght@700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Unbounded:wght@600;700&family=Caveat:wght@700&display=swap"></noscript>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Перейти к содержанию</a>
+
+  <header class="nav">
+    <a class="nav__brand" href="/ru/">Nº 03 <span>· Акниет Кайсарбай</span></a>
+    <nav class="nav__links" aria-label="Главное меню">
+      <a href="/ru/">Обложка</a>
+      <a href="/ru/#work">Работы</a>
+      <a href="/ru/#contact">Контакты</a>
+    </nav>
+    <!--lang--><div class="lang" aria-label="Язык"><a href="/taskboard.html" hreflang="en" lang="en">EN</a><a href="/ru/taskboard.html" hreflang="ru" lang="ru" aria-current="page">RU</a><a href="/kk/taskboard.html" hreflang="kk" lang="kk">KZ</a></div><!--/lang-->
+    <a class="nav__cv" href="/assets/akniyet-kaisarbay-cv-ru.pdf" download>Резюме ↓</a>
+  </header>
+
+  <main id="content" class="cs">
+    <p class="label">Разбор 01 · TypeScript · Node.js · PostgreSQL</p>
+    <h1>TaskBoard <span class="script">разбор</span></h1>
+    <p class="cs-lede">Общие доски задач для небольших команд. Вы регистрируетесь, создаёте доску, приглашаете коллег по email и добавляете задачи со статусом и исполнителем. API и небольшой фронтенд на TypeScript лежат в одном репозитории, оба написаны мной.</p>
+    <ul class="stats">
+      <li><strong>7</strong><span>REST-эндпоинтов</span></li>
+      <li><strong>5</strong><span>маршрутов под JWT</span></li>
+      <li><strong>4</strong><span>таблицы PostgreSQL</span></li>
+      <li><strong>1 день</strong><span>живёт токен</span></li>
+    </ul>
+    <div class="links">
+      <a class="btn btn--red" href="https://github.com/aqnietqaysarbay-ctrl/taskboard-api" target="_blank" rel="noopener">Код на GitHub ↗</a>
+    </div>
+
+    <article class="cs-body">
+      <h2>API</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Список эндпоинтов">
+        <table>
+          <thead><tr><th scope="col">Метод</th><th scope="col">Путь</th><th scope="col">Что делает</th></tr></thead>
+          <tbody>
+            <tr><td>POST</td><td>/auth/register</td><td>Создаёт пользователя; пароль хешируется bcrypt (10 раундов).</td></tr>
+            <tr><td>POST</td><td>/auth/login</td><td>Проверяет пароль и возвращает JWT на один день.</td></tr>
+            <tr><td>POST</td><td>/boards</td><td>Создаёт доску и добавляет автора первым участником.</td></tr>
+            <tr><td>GET</td><td>/boards</td><td>Показывает только доски, где состоит текущий пользователь (JOIN по <code>board_members</code>).</td></tr>
+            <tr><td>GET</td><td>/boards/:id</td><td>Возвращает одну доску с задачами и участниками.</td></tr>
+            <tr><td>POST</td><td>/boards/:id/members</td><td>Приглашает человека по email; повторы отклоняет.</td></tr>
+            <tr><td>POST</td><td>/boards/:id/tasks</td><td>Добавляет задачу с названием, описанием, статусом (по умолчанию <code>todo</code>) и исполнителем.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Аутентификация</h2>
+      <p>Каждый маршрут <code>/boards</code> проходит через один middleware. Он читает заголовок <code>Authorization: Bearer</code>, проверяет токен секретом из <code>.env</code>, отклоняет токены без числового id пользователя и кладёт этот id в <code>res.locals</code>, поэтому обработчики никогда не доверяют id, присланному клиентом.</p>
+      <p>Весь SQL использует параметры (<code>$1</code>, <code>$2</code>) через драйвер <code>pg</code>, а не склейку строк, поэтому ввод пользователя не может изменить запрос.</p>
+
+      <h2>Модель данных</h2>
+      <p>Четыре таблицы: <code>users</code>, <code>boards</code>, <code>tasks</code> и <code>board_members</code>. Пользователь может состоять во многих досках, а у доски много пользователей, поэтому <code>board_members</code> — связующая таблица между ними. Каждая задача ссылается на свою доску и, если нужно, на назначенного пользователя.</p>
+
+      <h2>Что можно улучшить</h2>
+      <ol>
+        <li>Возвращать одну и ту же ошибку для неизвестного email и неверного пароля, чтобы вход не выдавал, какие email зарегистрированы.</li>
+        <li>Создавать доску и её первого участника в одной транзакции, чтобы сбой не оставил доску без участников.</li>
+        <li>Добавить интеграционные тесты для маршрутов аутентификации и досок.</li>
+        <li>Задеплоить API с документацией Swagger, чтобы его можно было попробовать без клонирования репозитория.</li>
+        <li>Хранить схему в файлах миграций, а не создавать таблицы вручную.</li>
+      </ol>
+
+      <div class="links"><a class="btn" href="/ru/#work">← Ко всем проектам</a></div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 Akniyet Kaisarbay</span>
+    <a href="mailto:timillly144@gmail.com">timillly144@gmail.com</a>
+  </footer>
+</body>
+</html>

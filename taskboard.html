@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskBoard case study — Akniyet Kaisarbay</title>
+  <meta name="description" content="How I built TaskBoard: a TypeScript, Express and PostgreSQL API with JWT auth, shared boards, members and tasks.">
+  <meta name="theme-color" content="#0B0B0B">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="TaskBoard — case study by Akniyet Kaisarbay">
+  <meta property="og:description" content="7 REST endpoints, 4 tables, JWT auth. TypeScript, Express, PostgreSQL.">
+  <meta property="og:image" content="https://aqnietqaysarbay-ctrl.github.io/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="preload" href="/assets/fonts/gondens-demo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="nav">
+    <a class="nav__brand" href="/">Nº 03 <span>· Akniyet Kaisarbay</span></a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="/">Cover</a>
+      <a href="/#work">Work</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <!--lang--><div class="lang" aria-label="Language"><a href="/taskboard.html" hreflang="en" lang="en" aria-current="page">EN</a><a href="/ru/taskboard.html" hreflang="ru" lang="ru">RU</a><a href="/kk/taskboard.html" hreflang="kk" lang="kk">KZ</a></div><!--/lang-->
+    <a class="nav__cv" href="/assets/akniyet-kaisarbay-cv.pdf" download>CV ↓</a>
+  </header>
+
+  <main id="content" class="cs">
+    <p class="label">Case study 01 · TypeScript · Node.js · PostgreSQL</p>
+    <h1>TaskBoard <span class="script">case study</span></h1>
+    <p class="cs-lede">Shared task boards for small teams. You sign up, create a board, invite teammates by email and add tasks with a status and an assignee. I wrote the API and a small TypeScript frontend in the same repo.</p>
+    <ul class="stats">
+      <li><strong>7</strong><span>REST endpoints</span></li>
+      <li><strong>5</strong><span>routes behind JWT</span></li>
+      <li><strong>4</strong><span>PostgreSQL tables</span></li>
+      <li><strong>1 day</strong><span>token lifetime</span></li>
+    </ul>
+    <div class="links">
+      <a class="btn btn--red" href="https://github.com/aqnietqaysarbay-ctrl/taskboard-api" target="_blank" rel="noopener">Code on GitHub ↗</a>
+    </div>
+
+    <article class="cs-body">
+      <h2>The API</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Endpoint list">
+        <table>
+          <thead><tr><th scope="col">Method</th><th scope="col">Path</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><td>POST</td><td>/auth/register</td><td>Creates a user; the password is hashed with bcrypt (10 rounds).</td></tr>
+            <tr><td>POST</td><td>/auth/login</td><td>Checks the password and returns a JWT that lasts one day.</td></tr>
+            <tr><td>POST</td><td>/boards</td><td>Creates a board and adds the creator as its first member.</td></tr>
+            <tr><td>GET</td><td>/boards</td><td>Lists only the boards the current user belongs to (JOIN on <code>board_members</code>).</td></tr>
+            <tr><td>GET</td><td>/boards/:id</td><td>Returns one board with its tasks and members.</td></tr>
+            <tr><td>POST</td><td>/boards/:id/members</td><td>Invites someone by email; refuses duplicates.</td></tr>
+            <tr><td>POST</td><td>/boards/:id/tasks</td><td>Adds a task with title, description, status (default <code>todo</code>) and assignee.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Auth</h2>
+      <p>Every <code>/boards</code> route goes through one middleware. It reads the <code>Authorization: Bearer</code> header, verifies the token with the secret from <code>.env</code>, rejects tokens without a numeric user id, and stores that id in <code>res.locals</code> so the route handlers never trust an id sent by the client.</p>
+      <p>All SQL uses parameters (<code>$1</code>, <code>$2</code>) through the <code>pg</code> driver, never string concatenation, so user input can't change a query.</p>
+
+      <h2>Data model</h2>
+      <p>Four tables: <code>users</code>, <code>boards</code>, <code>tasks</code> and <code>board_members</code>. A user can be on many boards and a board has many users, so <code>board_members</code> is the join table between them. Each task points to its board and, optionally, to the user it's assigned to.</p>
+
+      <h2>What I'd improve</h2>
+      <ol>
+        <li>Return the same error for an unknown email and a wrong password, so login doesn't reveal which emails are registered.</li>
+        <li>Create a board and its first member in one transaction, so a failure can't leave a board with no members.</li>
+        <li>Add integration tests for the auth and board routes.</li>
+        <li>Deploy the API with Swagger docs so it can be tried without cloning the repo.</li>
+        <li>Keep the schema in migration files instead of creating tables by hand.</li>
+      </ol>
+
+      <div class="links"><a class="btn" href="/#work">← Back to all projects</a></div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 Akniyet Kaisarbay</span>
+    <a href="mailto:timillly144@gmail.com">timillly144@gmail.com</a>
+  </footer>
+</body>
+</html>

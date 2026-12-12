@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskBoard талдауы — Ақниет Қайсарбай</title>
+  <meta name="description" content="TaskBoard қалай жасалған: JWT аутентификациясы, ортақ тақталар, мүшелер мен тапсырмалары бар TypeScript, Express және PostgreSQL API.">
+  <meta name="theme-color" content="#0B0B0B">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="TaskBoard — жоба талдауы, Ақниет Қайсарбай">
+  <meta property="og:description" content="7 REST эндпоинт, 4 кесте, JWT. TypeScript, Express, PostgreSQL.">
+  <meta property="og:image" content="https://aqnietqaysarbay-ctrl.github.io/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="preload" href="/assets/fonts/gondens-demo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Unbounded:wght@600;700&family=Caveat:wght@700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Unbounded:wght@600;700&family=Caveat:wght@700&display=swap"></noscript>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Мазмұнға өту</a>
+
+  <header class="nav">
+    <a class="nav__brand" href="/kk/">Nº 03 <span>· Ақниет Қайсарбай</span></a>
+    <nav class="nav__links" aria-label="Басты мәзір">
+      <a href="/kk/">Мұқаба</a>
+      <a href="/kk/#work">Жұмыстар</a>
+      <a href="/kk/#contact">Байланыс</a>
+    </nav>
+    <!--lang--><div class="lang" aria-label="Тіл"><a href="/taskboard.html" hreflang="en" lang="en">EN</a><a href="/ru/taskboard.html" hreflang="ru" lang="ru">RU</a><a href="/kk/taskboard.html" hreflang="kk" lang="kk" aria-current="page">KZ</a></div><!--/lang-->
+    <a class="nav__cv" href="/assets/akniyet-kaisarbay-cv-kk.pdf" download>Түйіндеме ↓</a>
+  </header>
+
+  <main id="content" class="cs">
+    <p class="label">Талдау 01 · TypeScript · Node.js · PostgreSQL</p>
+    <h1>TaskBoard <span class="script">талдау</span></h1>
+    <p class="cs-lede">Шағын командаларға арналған ортақ тапсырмалар тақтасы. Тіркеліп, тақта жасайсыз, әріптестерді email арқылы шақырып, мәртебесі мен орындаушысы бар тапсырмалар қосасыз. API мен шағын TypeScript фронтендін бір репозиторийде өзім жаздым.</p>
+    <ul class="stats">
+      <li><strong>7</strong><span>REST эндпоинт</span></li>
+      <li><strong>5</strong><span>JWT-мен қорғалған маршрут</span></li>
+      <li><strong>4</strong><span>PostgreSQL кестесі</span></li>
+      <li><strong>1 күн</strong><span>токеннің жарамдылығы</span></li>
+    </ul>
+    <div class="links">
+      <a class="btn btn--red" href="https://github.com/aqnietqaysarbay-ctrl/taskboard-api" target="_blank" rel="noopener">GitHub-тағы код ↗</a>
+    </div>
+
+    <article class="cs-body">
+      <h2>API</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Эндпоинттар тізімі">
+        <table>
+          <thead><tr><th scope="col">Әдіс</th><th scope="col">Жол</th><th scope="col">Не істейді</th></tr></thead>
+          <tbody>
+            <tr><td>POST</td><td>/auth/register</td><td>Пайдаланушы жасайды; құпиясөз bcrypt арқылы хэштеледі (10 раунд).</td></tr>
+            <tr><td>POST</td><td>/auth/login</td><td>Құпиясөзді тексеріп, бір күнге жарамды JWT қайтарады.</td></tr>
+            <tr><td>POST</td><td>/boards</td><td>Тақта жасап, оны жасаған адамды алғашқы мүше етіп қосады.</td></tr>
+            <tr><td>GET</td><td>/boards</td><td>Ағымдағы пайдаланушы мүше болған тақталарды ғана көрсетеді (<code>board_members</code> бойынша JOIN).</td></tr>
+            <tr><td>GET</td><td>/boards/:id</td><td>Бір тақтаны тапсырмалары және мүшелерімен қайтарады.</td></tr>
+            <tr><td>POST</td><td>/boards/:id/members</td><td>Адамды email арқылы шақырады; қайталауды қабылдамайды.</td></tr>
+            <tr><td>POST</td><td>/boards/:id/tasks</td><td>Атауы, сипаттамасы, мәртебесі (әдепкі <code>todo</code>) және орындаушысы бар тапсырма қосады.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Аутентификация</h2>
+      <p>Әр <code>/boards</code> маршруты бір middleware арқылы өтеді. Ол <code>Authorization: Bearer</code> тақырыбын оқиды, токенді <code>.env</code> ішіндегі құпия кілтпен тексереді, сандық пайдаланушы id-і жоқ токендерді қабылдамайды және сол id-ді <code>res.locals</code> ішіне сақтайды, сондықтан өңдеушілер клиент жіберген id-ге ешқашан сенбейді.</p>
+      <p>Барлық SQL <code>pg</code> драйвері арқылы параметрлерді (<code>$1</code>, <code>$2</code>) қолданады, жолдарды біріктірмейді, сондықтан пайдаланушы енгізген дерек сұранысты өзгерте алмайды.</p>
+
+      <h2>Деректер моделі</h2>
+      <p>Төрт кесте: <code>users</code>, <code>boards</code>, <code>tasks</code> және <code>board_members</code>. Бір пайдаланушы көп тақтада бола алады, ал тақтада көп пайдаланушы болады, сондықтан <code>board_members</code> олардың арасын байланыстыратын кесте. Әр тапсырма өз тақтасына және қажет болса, тағайындалған пайдаланушыға сілтейді.</p>
+
+      <h2>Нені жақсартуға болады</h2>
+      <ol>
+        <li>Белгісіз email мен қате құпиясөзге бірдей қате қайтару, сонда кіру беті қай email тіркелгенін ашпайды.</li>
+        <li>Тақта мен оның алғашқы мүшесін бір транзакцияда жасау, сонда қате болса да тақта мүшесіз қалмайды.</li>
+        <li>Аутентификация және тақта маршруттарына интеграциялық тесттер қосу.</li>
+        <li>API-ді Swagger құжаттамасымен жариялау, сонда оны репозиторийді клондамай-ақ сынап көруге болады.</li>
+        <li>Кестелерді қолмен жасамай, схеманы миграция файлдарында сақтау.</li>
+      </ol>
+
+      <div class="links"><a class="btn" href="/kk/#work">← Барлық жобаларға</a></div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 Akniyet Kaisarbay</span>
+    <a href="mailto:timillly144@gmail.com">timillly144@gmail.com</a>
+  </footer>
+</body>
+</html>
