@@ -1085,3 +1085,6 @@ svg.compass, svg.compass symbol { overflow: visible; }
 .about { grid-template-columns: auto minmax(0, 1fr); }
 .about__main { max-width: 940px; }
 @media (max-width: 560px) { .about { grid-template-columns: 1fr; } }
+
+/* Phones: no stars in the Contact section, so nothing sits on or beside the buttons */
+@media (max-width: 760px) { .contact .spark, .contact .ms, .contact .rs { display: none; } }
